@@ -2,16 +2,34 @@
 
 from __future__ import annotations
 
-from pydantic import BaseModel, Field, field_validator
+from typing import Annotated, Any
+
+from pydantic import BaseModel, BeforeValidator, Field, field_validator
+
+from .coords import CoordinateError, normalize_coord
+
+
+def _validate_coordinate(value: Any) -> int:
+    """坐标校验/规范化：整数写法（含 4.0、4e0 等整值数字）照收，非整数 422。"""
+    try:
+        return normalize_coord(value)
+    except CoordinateError as exc:
+        # Pydantic 会把 ValueError 转成标准 422 校验错误。
+        raise ValueError(str(exc)) from exc
+
+
+# 任意精度整数坐标：BeforeValidator 在 Pydantic 内置 int 校验之前运行，
+# 因此 Decimal / 整值 float 等精确或兼容输入都会先规范化为 int。
+Coordinate = Annotated[int, BeforeValidator(_validate_coordinate)]
 
 
 class LayerIn(BaseModel):
     """单个轴对齐矩形图层，提交顺序即从底到顶的叠放顺序。"""
 
-    x0: int = Field(..., description="矩形左边界（整数坐标，含）")
-    y0: int = Field(..., description="矩形下边界（整数坐标，含）")
-    x1: int = Field(..., description="矩形右边界（整数坐标，不含）")
-    y1: int = Field(..., description="矩形上边界（整数坐标，不含）")
+    x0: Coordinate = Field(..., description="矩形左边界（整数坐标，含；接受 4 / 4.0 / 4e0 等整值写法）")
+    y0: Coordinate = Field(..., description="矩形下边界（整数坐标，含）")
+    x1: Coordinate = Field(..., description="矩形右边界（整数坐标，不含；可超出 64 位）")
+    y1: Coordinate = Field(..., description="矩形上边界（整数坐标，不含；可超出 64 位）")
     color: str = Field(..., description="专色名称，同一名称视为同一色版")
     knockout: bool = Field(..., description="true=挖空（清掉矩形内下层各色墨再上本色）；false=叠印")
 
@@ -42,7 +60,7 @@ class PlateOut(BaseModel):
     """单个色版结果。"""
 
     color: str
-    rects: list[list[int]] = Field(..., description="互不重叠的着墨矩形 [x0, y0, x1, y1]")
+    rects: list[list[int]] = Field(..., description="互不重叠的着墨矩形 [x0, y0, x1, y1]，精确 JSON 整数")
     region_hash: str = Field(..., description="墨区指纹：同指纹即墨区完全相同")
     reused: bool = Field(..., description="是否沿用最近签过的版")
     source_signoff_id: int | None = Field(None, description="沿用/比对所依据的签样 ID")

@@ -8,8 +8,20 @@ services:
     environment:
       LABEL_DB_PATH: /data/label.db
     volumes:
+      # 命名卷保存 SQLite（含 label.db / -wal / -shm）；
+      # 升级镜像后 `docker compose up -d` 会原样挂回同一卷，稿与签样不丢。
       - label-data:/data
     restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3).status == 200 else 1)"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
 
 volumes:
   label-data:

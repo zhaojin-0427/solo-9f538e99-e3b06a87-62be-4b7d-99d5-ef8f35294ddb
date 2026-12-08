@@ -1,0 +1,84 @@
+### 重启后 GET /manuscripts
+[
+    {
+        "manuscript_id": 1,
+        "layer_count": 2,
+        "created_at": "2026-12-01T08:00:00.000Z"
+    },
+    {
+        "manuscript_id": 2,
+        "layer_count": 2,
+        "created_at": "2026-12-08T07:27:58.079Z"
+    },
+    {
+        "manuscript_id": 3,
+        "layer_count": 2,
+        "created_at": "2026-12-08T07:27:58.307Z"
+    },
+    {
+        "manuscript_id": 4,
+        "layer_count": 2,
+        "created_at": "2026-12-08T07:27:58.387Z"
+    },
+    {
+        "manuscript_id": 5,
+        "layer_count": 2,
+        "created_at": "2026-12-08T07:27:58.553Z"
+    },
+    {
+        "manuscript_id": 6,
+        "layer_count": 2,
+        "created_at": "2026-12-08T07:29:10.922Z"
+    },
+    {
+        "manuscript_id": 7,
+        "layer_count": 2,
+        "created_at": "2026-12-08T07:29:11.031Z"
+    }
+]
+### 重启后旧稿 1 详情（旧卷原稿仍在）
+m1 layers: [(0, 0, 10, 10, 'red', False), (4, 0, 6, 10, 'blue', True)]
+### 重启后 blue 签样留痕（含旧卷 id=1/2 与演示追加）
+[(1, 'approved', 1, None), (2, 'returned', 1, 1), (5, 'approved', 2, 1), (6, 'returned', 2, 5), (7, 'returned', 1, 5), (8, 'approved', 1, 5)]
+### 重启后旧稿 1 查版仍按最近有效签样判定
+blue reused= True src= 8
+red reused= True src= 4
+### 重交此前中断未入账的稿（crash-marker 那次从未提交）→ 201
+{"manuscript_id":8,"layer_count":1,"created_at":"2026-12-08T07:30:26.711Z"}
+HTTP 201
+### 重交稿查稿/查版精确整数
+{
+    "manuscript_id": 8,
+    "layer_count": 1,
+    "created_at": "2026-12-08T07:30:26.711Z",
+    "layers": [
+        {
+            "x0": 0,
+            "y0": 0,
+            "x1": 9,
+            "y1": 9,
+            "color": "crash-resubmit",
+            "knockout": false
+        }
+    ]
+}
+{
+    "manuscript_id": 8,
+    "plates": [
+        {
+            "color": "crash-resubmit",
+            "rects": [
+                [
+                    0,
+                    0,
+                    9,
+                    9
+                ]
+            ],
+            "region_hash": "3d55eb7d1b9da759ea2ad2adc5d2f5c6f39c1c0953897685c155cf57ca574f2a",
+            "reused": false,
+            "source_signoff_id": null,
+            "source_manuscript_id": null
+        }
+    ]
+}

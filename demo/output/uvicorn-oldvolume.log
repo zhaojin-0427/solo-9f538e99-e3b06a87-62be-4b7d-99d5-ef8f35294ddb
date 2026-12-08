@@ -1,0 +1,36 @@
+INFO:     Started server process [982]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:52752 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52756 - "GET /manuscripts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52760 - "GET /manuscripts/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52766 - "GET /manuscripts/1/plates HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45924 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45928 - "POST /manuscripts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:45940 - "GET /manuscripts/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45954 - "GET /manuscripts/2/plates HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45962 - "POST /signoffs HTTP/1.1" 201 Created
+INFO:     127.0.0.1:45976 - "POST /signoffs HTTP/1.1" 201 Created
+INFO:     127.0.0.1:45992 - "POST /manuscripts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46000 - "GET /manuscripts/3/plates HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46012 - "POST /manuscripts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46024 - "GET /manuscripts/4/plates HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46036 - "POST /signoffs HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46046 - "GET /signoffs?color=blue&status=approved HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46056 - "POST /manuscripts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46068 - "GET /manuscripts/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46078 - "GET /manuscripts/5/plates HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46084 - "POST /manuscripts HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:46088 - "GET /manuscripts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46102 - "GET /signoffs?color=blue HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36048 - "GET /manuscripts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36052 - "GET /manuscripts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36058 - "POST /manuscripts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:36066 - "GET /manuscripts/6/plates HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36070 - "POST /signoffs HTTP/1.1" 201 Created
+INFO:     127.0.0.1:36078 - "POST /manuscripts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:36086 - "POST /signoffs HTTP/1.1" 201 Created
+INFO:     127.0.0.1:36092 - "GET /manuscripts/7/plates HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43358 - "GET /manuscripts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33592 - "GET /healthz HTTP/1.1" 200 OK

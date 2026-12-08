@@ -1,0 +1,381 @@
+
+======================================================================
+0. 健康检查 GET /healthz
+======================================================================
+{
+    "status": "ok"
+}
+
+======================================================================
+1. 交稿稿 A：红底 + 蓝色挖空竖条 [4,0,6,10]（坐标用 4.0/6.0 小数写法）
+======================================================================
+{
+    "manuscript_id": 1,
+    "layer_count": 2,
+    "created_at": "2026-12-08T07:33:14.622Z"
+}
+>> 稿 A 稿号 = 1
+
+======================================================================
+2. 查稿 GET /manuscripts/1（坐标必须是精确 JSON 整数）
+======================================================================
+{
+    "manuscript_id": 1,
+    "layer_count": 2,
+    "created_at": "2026-12-08T07:33:14.622Z",
+    "layers": [
+        {
+            "x0": 0,
+            "y0": 0,
+            "x1": 10,
+            "y1": 10,
+            "color": "red",
+            "knockout": false
+        },
+        {
+            "x0": 4,
+            "y0": 0,
+            "x1": 6,
+            "y1": 10,
+            "color": "blue",
+            "knockout": true
+        }
+    ]
+}
+
+======================================================================
+3. 查版 GET /manuscripts/1/plates（首次无签样，reused=false）
+======================================================================
+{
+    "manuscript_id": 1,
+    "plates": [
+        {
+            "color": "blue",
+            "rects": [
+                [
+                    4,
+                    0,
+                    6,
+                    10
+                ]
+            ],
+            "region_hash": "29c3fcc4fc6a4e3cb072e4468a94248860b8d6fa9bd515ec81a2b96012f5eb50",
+            "reused": false,
+            "source_signoff_id": null,
+            "source_manuscript_id": null
+        },
+        {
+            "color": "red",
+            "rects": [
+                [
+                    0,
+                    0,
+                    4,
+                    10
+                ],
+                [
+                    6,
+                    0,
+                    10,
+                    10
+                ]
+            ],
+            "region_hash": "d934bac4c38dfa0d365d737c30ccbf7fa1eb82f58a5c2f2922924f58528de05e",
+            "reused": false,
+            "source_signoff_id": null,
+            "source_manuscript_id": null
+        }
+    ]
+}
+
+======================================================================
+4. 签样：凭稿 A 签 red / blue，均 approved
+======================================================================
+{
+    "signoff_id": 1,
+    "proof_manuscript_id": 1,
+    "color": "red",
+    "worker": "demo-worker",
+    "status": "approved",
+    "reason": "\u4e24\u7a3f\u5747\u6709\u58a8\u4e14\u58a8\u533a\u5b8c\u5168\u76f8\u540c\uff0c\u7b7e\u6837\u5165\u8d26",
+    "region_hash": "d934bac4c38dfa0d365d737c30ccbf7fa1eb82f58a5c2f2922924f58528de05e",
+    "previous_signoff_id": null,
+    "created_at": "2026-12-08T07:33:14.775Z"
+}
+{
+    "signoff_id": 2,
+    "proof_manuscript_id": 1,
+    "color": "blue",
+    "worker": "demo-worker",
+    "status": "approved",
+    "reason": "\u4e24\u7a3f\u5747\u6709\u58a8\u4e14\u58a8\u533a\u5b8c\u5168\u76f8\u540c\uff0c\u7b7e\u6837\u5165\u8d26",
+    "region_hash": "29c3fcc4fc6a4e3cb072e4468a94248860b8d6fa9bd515ec81a2b96012f5eb50",
+    "previous_signoff_id": null,
+    "created_at": "2026-12-08T07:33:14.816Z"
+}
+
+======================================================================
+5. 交稿稿 B：墨区与稿 A 完全相同（指数/小数写法混用）→ 查版应 reused=true
+======================================================================
+>> 稿 B 稿号 = 2
+{
+    "manuscript_id": 2,
+    "plates": [
+        {
+            "color": "blue",
+            "rects": [
+                [
+                    4,
+                    0,
+                    6,
+                    10
+                ]
+            ],
+            "region_hash": "29c3fcc4fc6a4e3cb072e4468a94248860b8d6fa9bd515ec81a2b96012f5eb50",
+            "reused": true,
+            "source_signoff_id": 2,
+            "source_manuscript_id": 1
+        },
+        {
+            "color": "red",
+            "rects": [
+                [
+                    0,
+                    0,
+                    4,
+                    10
+                ],
+                [
+                    6,
+                    0,
+                    10,
+                    10
+                ]
+            ],
+            "region_hash": "d934bac4c38dfa0d365d737c30ccbf7fa1eb82f58a5c2f2922924f58528de05e",
+            "reused": true,
+            "source_signoff_id": 1,
+            "source_manuscript_id": 1
+        }
+    ]
+}
+
+======================================================================
+6. 交稿稿 C：蓝色挖空边界相邻挪一格 [5,0,7,10]（5.0/7.0 写法）→ blue 必须 reused=false
+======================================================================
+>> 稿 C 稿号 = 3
+{
+    "manuscript_id": 3,
+    "plates": [
+        {
+            "color": "blue",
+            "rects": [
+                [
+                    5,
+                    0,
+                    7,
+                    10
+                ]
+            ],
+            "region_hash": "1e29d8049ce7899802e248937a512b04badaba29d563f708942818f24428ba18",
+            "reused": false,
+            "source_signoff_id": null,
+            "source_manuscript_id": null
+        },
+        {
+            "color": "red",
+            "rects": [
+                [
+                    0,
+                    0,
+                    5,
+                    10
+                ],
+                [
+                    7,
+                    0,
+                    10,
+                    10
+                ]
+            ],
+            "region_hash": "99570da1a47beed5f1740a19e3d60b890d1255a703872dc87e7a2c515b56abbf",
+            "reused": false,
+            "source_signoff_id": null,
+            "source_manuscript_id": null
+        }
+    ]
+}
+
+======================================================================
+7. 凭旧稿 A 签 blue，但最新稿是变化后的稿 C → returned，保留原签样
+======================================================================
+{
+    "signoff_id": 3,
+    "proof_manuscript_id": 1,
+    "color": "blue",
+    "worker": "demo-worker",
+    "status": "returned",
+    "reason": "\u6253\u6837\u7a3f\u4e0e\u6700\u65b0\u7a3f\u58a8\u533a\u4e0d\u4e00\u81f4\uff0c\u4e0d\u80fd\u5165\u8d26\uff0c\u4fdd\u7559\u539f\u7b7e\u6837",
+    "region_hash": "29c3fcc4fc6a4e3cb072e4468a94248860b8d6fa9bd515ec81a2b96012f5eb50",
+    "previous_signoff_id": 2,
+    "created_at": "2026-12-08T07:33:15.003Z"
+}
+>> 最近有效 blue 签样仍为：
+[
+    {
+        "signoff_id": 2,
+        "proof_manuscript_id": 1,
+        "color": "blue",
+        "worker": "demo-worker",
+        "status": "approved",
+        "reason": "\u4e24\u7a3f\u5747\u6709\u58a8\u4e14\u58a8\u533a\u5b8c\u5168\u76f8\u540c\uff0c\u7b7e\u6837\u5165\u8d26",
+        "region_hash": "29c3fcc4fc6a4e3cb072e4468a94248860b8d6fa9bd515ec81a2b96012f5eb50",
+        "previous_signoff_id": null,
+        "created_at": "2026-12-08T07:33:14.816Z"
+    }
+]
+
+======================================================================
+8. 超 64 位整数坐标（10^20 与 2^53+1 的 .0 记号）也能交稿，回查为精确整数
+======================================================================
+{
+    "manuscript_id": 4,
+    "layer_count": 2,
+    "created_at": "2026-12-08T07:33:15.080Z"
+}
+{
+    "manuscript_id": 4,
+    "layer_count": 2,
+    "created_at": "2026-12-08T07:33:15.080Z",
+    "layers": [
+        {
+            "x0": 0,
+            "y0": 0,
+            "x1": 100000000000000000000,
+            "y1": 10,
+            "color": "huge",
+            "knockout": false
+        },
+        {
+            "x0": 0,
+            "y0": 0,
+            "x1": 9007199254740993,
+            "y1": 10,
+            "color": "bighole",
+            "knockout": true
+        }
+    ]
+}
+{
+    "manuscript_id": 4,
+    "plates": [
+        {
+            "color": "bighole",
+            "rects": [
+                [
+                    0,
+                    0,
+                    9007199254740993,
+                    10
+                ]
+            ],
+            "region_hash": "7b8c763b6338f60cef41f4efc2763e5ab339bd269dede19fcdf5f0a86e7786c2",
+            "reused": false,
+            "source_signoff_id": null,
+            "source_manuscript_id": null
+        },
+        {
+            "color": "huge",
+            "rects": [
+                [
+                    9007199254740993,
+                    0,
+                    100000000000000000000,
+                    10
+                ]
+            ],
+            "region_hash": "cce36cfddc97cbfe5579ea97a62dad94d995f3526c61dcf4f0c635f43cf01462",
+            "reused": false,
+            "source_signoff_id": null,
+            "source_manuscript_id": null
+        }
+    ]
+}
+
+======================================================================
+9. 非整数坐标 4.5 → 整稿 422，当前稿列表不变
+======================================================================
+HTTP 422
+{
+    "detail": [
+        {
+            "type": "value_error",
+            "loc": [
+                "layers",
+                0,
+                "x1"
+            ],
+            "msg": "Value error, \u5750\u6807 4.5 \u4e0d\u662f\u6574\u6570",
+            "input": 4.5,
+            "ctx": {
+                "error": {}
+            },
+            "url": "https://errors.pydantic.dev/2.10/v/value_error"
+        }
+    ]
+}
+>> 当前稿列表：
+[
+    {
+        "manuscript_id": 1,
+        "layer_count": 2,
+        "created_at": "2026-12-08T07:33:14.622Z"
+    },
+    {
+        "manuscript_id": 2,
+        "layer_count": 2,
+        "created_at": "2026-12-08T07:33:14.843Z"
+    },
+    {
+        "manuscript_id": 3,
+        "layer_count": 2,
+        "created_at": "2026-12-08T07:33:14.914Z"
+    },
+    {
+        "manuscript_id": 4,
+        "layer_count": 2,
+        "created_at": "2026-12-08T07:33:15.080Z"
+    }
+]
+
+======================================================================
+10. 签样留痕查询 GET /signoffs?color=blue
+======================================================================
+[
+    {
+        "signoff_id": 2,
+        "proof_manuscript_id": 1,
+        "color": "blue",
+        "worker": "demo-worker",
+        "status": "approved",
+        "reason": "\u4e24\u7a3f\u5747\u6709\u58a8\u4e14\u58a8\u533a\u5b8c\u5168\u76f8\u540c\uff0c\u7b7e\u6837\u5165\u8d26",
+        "region_hash": "29c3fcc4fc6a4e3cb072e4468a94248860b8d6fa9bd515ec81a2b96012f5eb50",
+        "previous_signoff_id": null,
+        "created_at": "2026-12-08T07:33:14.816Z"
+    },
+    {
+        "signoff_id": 3,
+        "proof_manuscript_id": 1,
+        "color": "blue",
+        "worker": "demo-worker",
+        "status": "returned",
+        "reason": "\u6253\u6837\u7a3f\u4e0e\u6700\u65b0\u7a3f\u58a8\u533a\u4e0d\u4e00\u81f4\uff0c\u4e0d\u80fd\u5165\u8d26\uff0c\u4fdd\u7559\u539f\u7b7e\u6837",
+        "region_hash": "29c3fcc4fc6a4e3cb072e4468a94248860b8d6fa9bd515ec81a2b96012f5eb50",
+        "previous_signoff_id": 2,
+        "created_at": "2026-12-08T07:33:15.003Z"
+    }
+]
+
+======================================================================
+演示完成：http://127.0.0.1:8001/docs 可打开 Swagger UI
+======================================================================

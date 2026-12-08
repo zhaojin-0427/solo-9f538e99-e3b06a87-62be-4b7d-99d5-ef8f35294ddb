@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 data/
+demo/
 *.db
 *.db-wal
 *.db-shm

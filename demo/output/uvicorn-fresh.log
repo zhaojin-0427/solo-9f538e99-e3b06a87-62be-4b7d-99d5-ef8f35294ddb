@@ -1,0 +1,27 @@
+INFO:     Started server process [1543]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+INFO:     127.0.0.1:34498 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40186 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40196 - "POST /manuscripts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:40208 - "GET /manuscripts/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40210 - "GET /manuscripts/1/plates HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40216 - "POST /signoffs HTTP/1.1" 201 Created
+INFO:     127.0.0.1:40228 - "POST /signoffs HTTP/1.1" 201 Created
+INFO:     127.0.0.1:40236 - "POST /manuscripts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:40252 - "GET /manuscripts/2/plates HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40254 - "POST /manuscripts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:40262 - "GET /manuscripts/3/plates HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40266 - "POST /signoffs HTTP/1.1" 201 Created
+INFO:     127.0.0.1:40268 - "GET /signoffs?color=blue&status=approved HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40282 - "POST /manuscripts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:40286 - "GET /manuscripts/4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40290 - "GET /manuscripts/4/plates HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40292 - "POST /manuscripts HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:40300 - "GET /manuscripts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40316 - "GET /signoffs?color=blue HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [1543]

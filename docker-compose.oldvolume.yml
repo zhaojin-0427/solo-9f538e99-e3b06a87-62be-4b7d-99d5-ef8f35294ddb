@@ -1,0 +1,35 @@
+# 旧卷挂回演示：把宿主机上的“原 SQLite 卷”目录直接挂载到容器 /data。
+#
+# 准备旧卷（在宿主机、项目根目录执行）：
+#   .venv/bin/python scripts/seed_old_volume.py demo/old-volume/label.db
+#   （无 venv 时可用任意装有 fastapi/pydantic 的 Python；或在旧服务容器内
+#     把 /data/label.db 拷到 ./demo/old-volume/label.db）
+#
+# 启动新服务并挂回旧卷：
+#   docker compose -f docker-compose.oldvolume.yml up --build
+#
+# 容器内 LABEL_DB_PATH=/data/label.db 即宿主机 ./demo/old-volume/label.db；
+# 新服务启动时只做幂等 additive 迁移（补 layers.coords_json），旧稿与签样
+# 仍按当时入账的墨区（plates.region_hash / signoffs.region_hash）判定。
+services:
+  prepress-old-volume:
+    build: .
+    image: label-prepress:latest
+    container_name: label-prepress-old-volume
+    ports:
+      - "8000:8000"
+    environment:
+      LABEL_DB_PATH: /data/label.db
+    volumes:
+      - ./demo/old-volume:/data
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3).status == 200 else 1)"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s

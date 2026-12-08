@@ -1,0 +1,73 @@
+
+### 旧卷当前稿列表（播种的旧稿=1，演示脚本追加了 2-5）
+[
+    {
+        "manuscript_id": 1,
+        "layer_count": 2,
+        "created_at": "2026-12-01T08:00:00.000Z"
+    },
+    {
+        "manuscript_id": 2,
+        "layer_count": 2,
+        "created_at": "2026-12-08T07:27:58.079Z"
+    },
+    {
+        "manuscript_id": 3,
+        "layer_count": 2,
+        "created_at": "2026-12-08T07:27:58.307Z"
+    },
+    {
+        "manuscript_id": 4,
+        "layer_count": 2,
+        "created_at": "2026-12-08T07:27:58.387Z"
+    },
+    {
+        "manuscript_id": 5,
+        "layer_count": 2,
+        "created_at": "2026-12-08T07:27:58.553Z"
+    }
+]
+manuscript ids: [1, 2, 3, 4, 5]
+
+### 交稿 m6：凭旧稿 1 的蓝版挪一格 [5,0,7,10]
+{"manuscript_id":6,"layer_count":2,"created_at":"2026-12-08T07:29:10.922Z"}
+### m6 查版：blue 必须 reused=false
+blue [[5, 0, 7, 10]] reused= False src= None
+red [[0, 0, 5, 10], [7, 0, 10, 10]] reused= False src= None
+
+### 凭旧稿 1 签 blue（最新稿=m6 已变）→ returned，previous=1
+{
+    "signoff_id": 7,
+    "proof_manuscript_id": 1,
+    "color": "blue",
+    "worker": "live-oldvol",
+    "status": "returned",
+    "reason": "\u6253\u6837\u7a3f\u4e0e\u6700\u65b0\u7a3f\u58a8\u533a\u4e0d\u4e00\u81f4\uff0c\u4e0d\u80fd\u5165\u8d26\uff0c\u4fdd\u7559\u539f\u7b7e\u6837",
+    "region_hash": "29c3fcc4fc6a4e3cb072e4468a94248860b8d6fa9bd515ec81a2b96012f5eb50",
+    "previous_signoff_id": 5,
+    "created_at": "2026-12-08T07:29:10.977Z"
+}
+
+### 交稿 m7：蓝版回到旧墨区 [4,0,6,10]
+{
+    "manuscript_id": 7,
+    "layer_count": 2,
+    "created_at": "2026-12-08T07:29:11.031Z"
+}
+
+### 再凭旧稿 1 签 blue（打样稿 1 与最新稿 m7 墨区相同）→ approved
+{
+    "signoff_id": 8,
+    "proof_manuscript_id": 1,
+    "color": "blue",
+    "worker": "live-oldvol",
+    "status": "approved",
+    "reason": "\u4e24\u7a3f\u5747\u6709\u58a8\u4e14\u58a8\u533a\u5b8c\u5168\u76f8\u540c\uff0c\u7b7e\u6837\u5165\u8d26",
+    "region_hash": "29c3fcc4fc6a4e3cb072e4468a94248860b8d6fa9bd515ec81a2b96012f5eb50",
+    "previous_signoff_id": 5,
+    "created_at": "2026-12-08T07:29:11.072Z"
+}
+
+### m7 查版：blue reused=true 且回指新签样
+blue [[4, 0, 6, 10]] reused= True src_signoff= 8 src_ms= 1
+red [[0, 0, 4, 10], [6, 0, 10, 10]] reused= True src_signoff= 4 src_ms= 2
