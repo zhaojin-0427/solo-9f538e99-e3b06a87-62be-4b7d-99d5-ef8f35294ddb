@@ -1,0 +1,15 @@
+services:
+  prepress:
+    build: .
+    image: label-prepress:latest
+    container_name: label-prepress
+    ports:
+      - "8000:8000"
+    environment:
+      LABEL_DB_PATH: /data/label.db
+    volumes:
+      - label-data:/data
+    restart: unless-stopped
+
+volumes:
+  label-data:
